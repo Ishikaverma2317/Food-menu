@@ -1,0 +1,2373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodHub | Delicious Food Menu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --primary-dark: #e55a2b;
+            --secondary: #FFD166;
+            --accent: #06D6A0;
+            --dark: #2A2D34;
+            --light: #F8F9FA;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.15);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --border-radius: 16px;
+            --border-radius-sm: 12px;
+            --header-height: 80px;
+        }
+
+        .dark-mode {
+            --primary: #FF8B5A;
+            --primary-dark: #e57a4b;
+            --secondary: #FFE082;
+            --accent: #4ECDC4;
+            --dark: #F8F9FA;
+            --light: #1A1D24;
+            --gray: #b0b7c3;
+            --light-gray: #2A2D34;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--light);
+            box-shadow: var(--shadow);
+            padding: 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: var(--header-height);
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            animation: fadeInLeft 1s ease;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1;
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            color: var(--gray);
+            font-style: italic;
+        }
+
+        .logo-text span {
+            color: var(--primary);
+        }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: var(--dark);
+            cursor: pointer;
+            z-index: 1001;
+            transition: var(--transition);
+        }
+
+        .nav-toggle:hover {
+            color: var(--primary);
+            transform: rotate(90deg);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 16px;
+            position: relative;
+            padding: 5px 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .theme-toggle {
+            background: var(--light-gray);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--dark);
+            font-size: 22px;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(30deg);
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .user-menu {
+            position: relative;
+        }
+
+        .user-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .user-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: var(--light);
+            border-radius: var(--border-radius-sm);
+            box-shadow: var(--shadow);
+            width: 250px;
+            padding: 15px 0;
+            margin-top: 10px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: var(--transition);
+            z-index: 100;
+        }
+
+        .dropdown-menu.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 25px;
+            text-decoration: none;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+
+        .dropdown-menu a:hover {
+            background-color: var(--light-gray);
+            color: var(--primary);
+            padding-left: 30px;
+        }
+
+        .dropdown-menu a i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: calc(100vh - var(--header-height));
+            display: flex;
+            align-items: center;
+            padding: 100px 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            clip-path: polygon(25% 0%, 100% 0%, 100% 100%, 0% 100%);
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content {
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--dark), var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 40px;
+            max-width: 500px;
+            line-height: 1.6;
+        }
+
+        
+
+       
+
+        .hero-image {
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: var(--shadow);
+            animation: floatElement 10s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) {
+            top: 10%;
+            left: -5%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            top: 70%;
+            right: -5%;
+            animation-delay: 2s;
+        }
+
+        .floating-element:nth-child(3) {
+            bottom: 10%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes floatElement {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* Quick Links Section */
+        .quick-links {
+            padding: 80px 0;
+            background-color: var(--light-gray);
+            border-radius: var(--border-radius);
+            margin: 60px 0;
+        }
+
+        .quick-links-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .quick-link-card {
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            cursor: pointer;
+        }
+
+        .quick-link-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .quick-link-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 30px;
+        }
+
+        .quick-link-card h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .quick-link-card p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: var(--gray);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .menu-filter {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: var(--light-gray);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 500;
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-card {
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            animation: fadeInUp 0.6s ease;
+            transform-origin: center bottom;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .menu-img {
+            height: 200px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .menu-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .menu-card:hover .menu-img img {
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        .menu-content {
+            padding: 25px;
+        }
+
+        .menu-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+
+        .menu-card:hover .menu-content h3 {
+            color: var(--primary);
+        }
+
+        .menu-description {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .menu-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .add-to-cart {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+            font-size: 20px;
+        }
+
+        .add-to-cart:hover {
+            transform: rotate(90deg) scale(1.1);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        /* Order Section */
+        .order-section {
+            padding: 80px 0;
+            background-color: var(--light-gray);
+            border-radius: var(--border-radius);
+            margin: 60px 0;
+        }
+
+        .order-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .order-status {
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .status-tracker {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 30px;
+        }
+
+        .status-tracker::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background-color: #e0e0e0;
+            z-index: 1;
+            transition: var(--transition);
+        }
+
+        .status-tracker.active::before {
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .status-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .status-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-bottom: 10px;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .status-step.active .status-icon {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            transform: scale(1.1);
+            box-shadow: 0 0 0 10px rgba(255, 107, 53, 0.2);
+        }
+
+        .status-step.completed .status-icon {
+            background: linear-gradient(135deg, var(--success), var(--accent));
+            animation: pulseComplete 1.5s infinite;
+        }
+
+        @keyframes pulseComplete {
+            0% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(40, 167, 69, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0); }
+        }
+
+        .order-summary {
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .order-items {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 30px;
+            padding-right: 10px;
+        }
+
+        .order-items::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .order-items::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .order-items::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--primary), var(--accent));
+            border-radius: 10px;
+        }
+
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .total-amount {
+            color: var(--primary);
+            font-size: 2rem;
+            animation: pulseAmount 2s infinite;
+        }
+
+        .order-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 16px 35px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--dark), #1a1c22);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #1e7e34);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning), #e0a800);
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 80px 0;
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .about-badge {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 20px;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Auth Modal */
+        .auth-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .auth-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .auth-container {
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            padding: 50px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            transform: translateY(-50px);
+            transition: var(--transition);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .auth-modal.active .auth-container {
+            transform: translateY(0);
+        }
+
+        .auth-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .auth-close:hover {
+            color: var(--primary);
+            transform: rotate(90deg);
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 15px;
+            background: none;
+            border: none;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .auth-tab.active {
+            color: var(--primary);
+        }
+
+        .auth-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--border-radius-sm);
+            background-color: var(--light);
+            color: var(--dark);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2);
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .forgot-password {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .auth-submit {
+            width: 100%;
+            padding: 18px;
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 25px;
+            color: var(--gray);
+        }
+
+        .auth-switch a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 80px 0 30px;
+            margin-top: 80px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #b0b7c3;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b0b7c3;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 20px 30px;
+            border-radius: var(--border-radius-sm);
+            box-shadow: var(--shadow-hover);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1000;
+            transform: translateX(100%);
+            opacity: 0;
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55), opacity 0.5s;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-container, .about-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .hero-bg {
+                width: 100%;
+                clip-path: polygon(0% 0%, 100% 0%, 100% 30%, 0% 70%);
+            }
+            
+            .nav-toggle {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: var(--header-height);
+                left: 0;
+                right: 0;
+                background-color: var(--light);
+                padding: 30px;
+                flex-direction: column;
+                align-items: flex-start;
+                box-shadow: var(--shadow);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+            }
+            
+            nav.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                width: 100%;
+                gap: 20px;
+            }
+            
+            .menu-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            
+            
+            .status-tracker {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 30px;
+            }
+            
+            .status-tracker::before {
+                display: none;
+            }
+            
+            .order-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .auth-container {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-link-card {
+                padding: 20px;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Food<span>Hub</span></h1>
+                    <p>Delicious Food Menu</p>
+                </div>
+            </a>
+            
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul class="nav-links">
+                    <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#menu"><i class="fas fa-book-open"></i> Menu</a></li>
+                    <li><a href="#order"><i class="fas fa-shopping-cart"></i> Your Orders</a></li>
+                    <li><a href="#about"><i class="fas fa-info-circle"></i> About</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-right">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <div class="user-menu">
+                    <button class="user-btn" id="userBtn">
+                        <i class="fas fa-user"></i>
+                        <span>Sign In</span>
+                    </button>
+                    <div class="dropdown-menu" id="dropdownMenu">
+                        <a href="#" id="profileLink"><i class="fas fa-user-circle"></i> Profile</a>
+                        <a href="#" id="ordersLink"><i class="fas fa-clipboard-list"></i> Your Orders</a>
+                        <a href="#" id="walletLink"><i class="fas fa-wallet"></i> Wallet</a>
+                        <a href="#" id="logoutLink"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="hero-tag">WEEKEND SPECIAL</div>
+                <h1 class="hero-title">Delicious FOOD MENU</h1>
+                <p class="hero-subtitle">Experience culinary excellence with our specially crafted menu. Fresh ingredients, authentic flavors, and unforgettable dining experiences.</p>
+                <button class="btn" id="orderNowBtn">
+                    <i class="fas fa-shopping-cart"></i> ORDER NOW
+                </button>
+                
+               
+            </div>
+            
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Delicious Food">
+                <div class="floating-elements">
+                    <div class="floating-element"><i class="fas fa-hamburger"></i></div>
+                    <div class="floating-element"><i class="fas fa-pizza-slice"></i></div>
+                    <div class="floating-element"><i class="fas fa-ice-cream"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Links Section -->
+    <section class="quick-links">
+        <div class="container quick-links-container">
+            <div class="quick-link-card" id="homeLink">
+                <div class="quick-link-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <h3>Home</h3>
+                <p>Return to the main page</p>
+            </div>
+            
+            <div class="quick-link-card" id="ordersLinkCard">
+                <div class="quick-link-icon">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <h3>Your Orders</h3>
+                <p>Track and manage your orders</p>
+            </div>
+            
+            <div class="quick-link-card" id="walletLinkCard">
+                <div class="quick-link-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <h3>Wallet</h3>
+                <p>Manage your payments and credits</p>
+            </div>
+            
+            <div class="quick-link-card" id="profileLinkCard">
+                <div class="quick-link-icon">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h3>Profile</h3>
+                <p>Update your personal information</p>
+            </div>
+            
+            <div class="quick-link-card" id="blogLink">
+                <div class="quick-link-icon">
+                    <i class="fas fa-blog"></i>
+                </div>
+                <h3>Our Blog</h3>
+                <p>Read our latest food articles</p>
+            </div>
+            
+            <div class="quick-link-card" id="storyLink">
+                <div class="quick-link-icon">
+                    <i class="fas fa-history"></i>
+                </div>
+                <h3>Our Story</h3>
+                <p>Learn about our restaurant journey</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Menu</h2>
+                <p class="section-subtitle">Explore our delicious selection of dishes crafted with love and the finest ingredients</p>
+            </div>
+            
+            <div class="menu-filter">
+                <button class="filter-btn active" data-filter="all">All Items</button>
+                <button class="filter-btn" data-filter="burger">Burgers</button>
+                <button class="filter-btn" data-filter="pizza">Pizza & Pasta</button>
+                <button class="filter-btn" data-filter="asian">Asian Cuisine</button>
+                <button class="filter-btn" data-filter="dessert">Desserts</button>
+            </div>
+            
+            <div class="menu-grid" id="menu-container">
+                <!-- Menu items will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section class="order-section" id="order">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Order Status</h2>
+                <p class="section-subtitle">Track your order from kitchen to your table</p>
+            </div>
+            
+            <div class="order-container">
+                <div class="order-status">
+                    <div class="status-tracker" id="statusTracker">
+                        <div class="status-step completed" id="step1">
+                            <div class="status-icon"><i class="fas fa-utensils"></i></div>
+                            <p>Menu Ready</p>
+                        </div>
+                        <div class="status-step" id="step2">
+                            <div class="status-icon"><i class="fas fa-clipboard-list"></i></div>
+                            <p>Order Taken</p>
+                        </div>
+                        <div class="status-step" id="step3">
+                            <div class="status-icon"><i class="fas fa-user-chef"></i></div>
+                            <p>Preparing</p>
+                        </div>
+                        <div class="status-step" id="step4">
+                            <div class="status-icon"><i class="fas fa-money-bill-wave"></i></div>
+                            <p>Payment</p>
+                        </div>
+                        <div class="status-step" id="step5">
+                            <div class="status-icon"><i class="fas fa-concierge-bell"></i></div>
+                            <p>Ready</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="order-summary">
+                    <h3 style="margin-bottom: 20px;">Your Order Summary</h3>
+                    <div class="order-items" id="order-items">
+                        <!-- Ordered items will be displayed here -->
+                        <p class="empty-order">No items ordered yet. Place an order to see items here.</p>
+                    </div>
+                    
+                    <div class="order-total">
+                        <span>Total Amount:</span>
+                        <span class="total-amount" id="total-amount">$0.00</span>
+                    </div>
+                    
+                    <div class="order-actions">
+                        <button class="btn" id="take-order-btn">
+                            <i class="fas fa-clipboard-list"></i> Take Order
+                        </button>
+                        <button class="btn btn-secondary" id="start-prep-btn" disabled>
+                            <i class="fas fa-user-chef"></i> Start Preparation
+                        </button>
+                        <button class="btn btn-warning" id="pay-order-btn" disabled>
+                            <i class="fas fa-money-bill-wave"></i> Pay Order
+                        </button>
+                        <button class="btn btn-success" id="complete-order-btn" disabled>
+                            <i class="fas fa-concierge-bell"></i> Complete Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container about-container">
+            <div class="about-content">
+                <div class="section-header" style="text-align: left; margin-bottom: 40px;">
+                    <h2 class="section-title">More About Us</h2>
+                    <p class="section-subtitle" style="margin-left: 0;">Discover our story and passion for food</p>
+                </div>
+                
+                <div class="quick-links-container" style="margin-top: 30px;">
+                    <div class="quick-link-card" style="text-align: left;">
+                        <h3><i class="fas fa-blog" style="color: var(--primary); margin-right: 10px;"></i> Our Blog</h3>
+                        <p>Read about food trends, recipes, and restaurant news</p>
+                    </div>
+                    
+                    <div class="quick-link-card" style="text-align: left;">
+                        <h3><i class="fas fa-utensils" style="color: var(--primary); margin-right: 10px;"></i> Upcoming Dishes</h3>
+                        <p>Get a sneak peek at our seasonal specials</p>
+                    </div>
+                    
+                    <div class="quick-link-card" style="text-align: left;">
+                        <h3><i class="fas fa-history" style="color: var(--primary); margin-right: 10px;"></i> Our Story</h3>
+                        <p>From humble beginnings to culinary excellence</p>
+                    </div>
+                    
+                    <div class="quick-link-card" style="text-align: left;">
+                        <h3><i class="fas fa-share-alt" style="color: var(--primary); margin-right: 10px;"></i> Social Media</h3>
+                        <p>Follow us for updates and food inspiration</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Our Restaurant">
+                <div class="about-badge">Since 2005</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auth Modal -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-container">
+            <button class="auth-close" id="authClose">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Login</button>
+                <button class="auth-tab" data-tab="signup">Sign Up</button>
+            </div>
+            
+            <form class="auth-form active" id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" class="form-control" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                </div>
+                
+                <div class="form-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="rememberMe">
+                        <label for="rememberMe">Remember me</label>
+                    </div>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="btn auth-submit">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                
+                <div class="auth-switch">
+                    Don't have an account? <a href="#" id="switchToSignup">Sign up</a>
+                </div>
+            </form>
+            
+            <form class="auth-form" id="signupForm">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" class="form-control" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail" class="form-control" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" class="form-control" placeholder="Create a password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupConfirmPassword">Confirm Password</label>
+                    <input type="password" id="signupConfirmPassword" class="form-control" placeholder="Confirm your password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupPhone">Phone Number</label>
+                    <input type="tel" id="signupPhone" class="form-control" placeholder="Enter your phone number">
+                </div>
+                
+                <button type="submit" class="btn auth-submit">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+                
+                <div class="auth-switch">
+                    Already have an account? <a href="#" id="switchToLogin">Login</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Order placed successfully!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>FoodHub</h3>
+                    <p style="color: #b0b7c3; margin-bottom: 20px;">Delicious food crafted with passion. Experience the best culinary journey with us.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/profile.php?id=100058222415196"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/ishika_verma2317?igsh=bTZtZGpxeWs2NXM5"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/in/ishikaverma2317/"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#menu"><i class="fas fa-chevron-right"></i> Menu</a></li>
+                        <li><a href="#order"><i class="fas fa-chevron-right"></i> Your Orders</a></li>
+                        <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>More About Us</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Our Blog</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Upcoming Dishes</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Our Story</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Career Opportunities</a></li>
+                    </ul>
+                </div>
+                
+                
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 FoodHub Restaurant. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--primary);"></i> for food lovers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Global variables
+        let menuItems = [];
+        let currentOrder = [];
+        let orderTotal = 0;
+        let isLoggedIn = false;
+        let isDarkMode = false;
+        
+        // DOM Elements
+        const menuContainer = document.getElementById('menu-container');
+        const orderItemsContainer = document.getElementById('order-items');
+        const totalAmountElement = document.getElementById('total-amount');
+        const takeOrderBtn = document.getElementById('take-order-btn');
+        const startPrepBtn = document.getElementById('start-prep-btn');
+        const payOrderBtn = document.getElementById('pay-order-btn');
+        const completeOrderBtn = document.getElementById('complete-order-btn');
+        const orderNowBtn = document.getElementById('orderNowBtn');
+        const navToggle = document.getElementById('navToggle');
+        const mainNav = document.getElementById('mainNav');
+        const themeToggle = document.getElementById('themeToggle');
+        const userBtn = document.getElementById('userBtn');
+        const dropdownMenu = document.getElementById('dropdownMenu');
+        const authModal = document.getElementById('authModal');
+        const authClose = document.getElementById('authClose');
+        const authTabs = document.querySelectorAll('.auth-tab');
+        const authForms = document.querySelectorAll('.auth-form');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const switchToSignup = document.getElementById('switchToSignup');
+        const switchToLogin = document.getElementById('switchToLogin');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+        
+        // Step elements for status tracking
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+        const step3 = document.getElementById('step3');
+        const step4 = document.getElementById('step4');
+        const step5 = document.getElementById('step5');
+        const statusTracker = document.getElementById('statusTracker');
+        
+        // Menu data from provided JSON
+        const menuData = [
+            { "id": 1, "name": "Cheeseburger", "price": 5.99, "imgSrc": "https://storage.googleapis.com/acciojob-open-file-collections/appsmith-uploads/4f93a7b449c944a9a6ee721ff7f1dc18.png", "category": "burger" },
+            { "id": 2, "name": "Pizza", "price": 8.99, "imgSrc": "https://storage.googleapis.com/acciojob-open-file-collections/appsmith-uploads/5eada645602a423991a75a4075a2c457.png", "category": "pizza" },
+            { "id": 3, "name": "Tacos", "price": 3.99, "imgSrc": "https://storage.googleapis.com/acciojob-open-file-collections/appsmith-uploads/01aa9ea6403945bda6e37f496683fbb9.png", "category": "asian" },
+            { "id": 4, "name": "Sushi", "price": 11.99, "imgSrc": "https://storage.googleapis.com/acciojob-open-file-collections/appsmith-uploads/fdcdc3537a064170a9c9efa3d19f40d0.png", "category": "asian" },
+            { "id": 5, "name": "Pasta", "price": 9.99, "imgSrc": "https://storage.googleapis.com/acciojob-open-file-collections/appsmith-uploads/bcca983438dd456d83a1c77f24a3c65c.png", "category": "pizza" },
+            { "id": 6, "name": "Fried Chicken", "price": 7.99, "imgSrc": "https://storage.googleapis.com/acciojob-open-file-collections/appsmith-uploads/bb52d86a7c564c3bbd559164bd9c297b.png", "category": "burger" },
+            { "id": 7, "name": "Grilled Cheese Sandwich", "price": 4.99, "imgSrc": "https://storage.googleapis.com/acciojob-open-file-collections/appsmith-uploads/49090be23a25494795e18a26cee6efa9.png", "category": "burger" },
+            { "id": 8, "name": "Steak", "price": 15.99, "imgSrc": "https://storage.googleapis.com/acciojob-open-file-collections/appsmith-uploads/f8942668fdb5419e821a7aecf597dd57.png", "category": "burger" },
+            { "id": 9, "name": "Caesar Salad", "price": 6.99, "imgSrc": "https://storage.googleapis.com/acciojob-open-file-collections/appsmith-uploads/74a98d6a484746cd898876f345aee4cd.png", "category": "burger" },
+            { "id": 10, "name": "Fish and Chips", "price": 8.49, "imgSrc": "https://storage.googleapis.com/acciojob-open-file-collections/appsmith-uploads/30d3ca38f15d49efb64df2d0e2dc76bb.png", "category": "burger" },
+            { "id": 11, "name": "Ramen", "price": 9.49, "imgSrc": "https://storage.googleapis.com/acciojob-open-file-collections/appsmith-uploads/3156bb0caa8548b5801b5cb4fddab120.png", "category": "asian" },
+            { "id": 12, "name": "Burrito", "price": 7.49, "imgSrc": "https://storage.googleapis.com/acciojob-open-file-collections/appsmith-uploads/a3ed23287417486bb550aed4707eeee6.png", "category": "asian" },
+            { "id": 13, "name": "Pho", "price": 8.99, "imgSrc": "https://storage.googleapis.com/acciojob-open-file-collections/appsmith-uploads/326c845d2825410991944ebd02abd759.png", "category": "asian" },
+            { "id": 14, "name": "Pad Thai", "price": 9.99, "imgSrc": "https://storage.googleapis.com/acciojob-open-file-collections/appsmith-uploads/f9e97437cdf54fbdb28555d6a630ff45.png", "category": "asian" },
+            { "id": 15, "name": "Gyro", "price": 6.49, "imgSrc": "https://storage.googleapis.com/acciojob-open-file-collections/appsmith-uploads/d675c2338e8049d796fb69ce59ab1181.png", "category": "burger" },
+            { "id": 16, "name": "Ice Cream", "price": 3.99, "imgSrc": "https://storage.googleapis.com/acciojob-open-file-collections/appsmith-uploads/52a1b7cb46244cb4af1d0053e292d854.png", "category": "dessert" },
+            { "id": 17, "name": "Smoothie", "price": 4.99, "imgSrc": "https://storage.googleapis.com/acciojob-open-file-collections/appsmith-uploads/9dac013549a841e890bfbc1f904c01ef.png", "category": "dessert" },
+            { "id": "18", "name": "Apple Pie", "price": 4.49, "imgSrc": "https://storage.googleapis.com/acciojob-open-file-collections/appsmith-uploads/689e88604cf94591b8672daf03a23b96.png", "category": "dessert" },
+            { "id": 19, "name": "Chocolate Cake", "price": 5.49, "imgSrc": "https://storage.googleapis.com/acciojob-open-file-collections/appsmith-uploads/4d09e19b663941deaf229257a7961868.png", "category": "dessert" },
+            { "id": 20, "name": "Pancakes", "price": 4.99, "imgSrc": "https://storage.googleapis.com/acciojob-open-file-collections/appsmith-uploads/073df242b06d4fe5b5a36fbe71614421.png", "category": "dessert" },
+            { "id": 21, "name": "Cupcake", "price": 2.99, "imgSrc": "https://storage.googleapis.com/acciojob-open-file-collections/appsmith-uploads/6b5827bcc1604084bbbe570bbae472fe.png", "category": "dessert" },
+            { "id": 22, "name": "Crepes", "price": 5.99, "imgSrc": "https://storage.googleapis.com/acciojob-open-file-collections/appsmith-uploads/213dad5e6683475aa5cf71ba792f3c83.png", "category": "dessert" },
+            { "id": 23, "name": "Club Sandwich", "price": 6.99, "imgSrc": "https://storage.googleapis.com/acciojob-open-file-collections/appsmith-uploads/972a04b14d95497c99317270e7d7144d.png", "category": "burger" },
+            { "id": 24, "name": "Falafel", "price": 5.49, "imgSrc": "https://storage.googleapis.com/acciojob-open-file-collections/appsmith-uploads/64d92e7856de46ffa23f2fa440750fcd.png", "category": "burger" },
+            { "id": 25, "name": "Curry", "price": 9.49, "imgSrc": "https://storage.googleapis.com/acciojob-open-file-collections/appsmith-uploads/4ad0119c66ec4c3f86ed3558cf611e95.png", "category": "asian" }
+        ];
+        
+        // 1. getMenu() function - Fetch and display menu items
+        async function getMenu() {
+            try {
+                console.log("Loading menu items...");
+                
+                // Use the provided data directly
+                menuItems = menuData;
+                console.log("Menu items loaded:", menuItems.length);
+                
+                // Display menu items with animation
+                displayMenu(menuItems);
+                
+                // Mark step 1 as completed
+                setTimeout(() => {
+                    step1.classList.add('completed');
+                    showToast('Menu loaded successfully!');
+                }, 500);
+                
+                return menuItems;
+            } catch (error) {
+                console.error("Error loading menu:", error);
+                menuContainer.innerHTML = `<p class="error">Failed to load menu. Please try again later.</p>`;
+                
+                // Fallback to sample data
+                createSampleMenu();
+                return menuItems;
+            }
+        }
+        
+        // Function to display menu items with staggered animation
+        function displayMenu(items) {
+            menuContainer.innerHTML = '';
+            
+            items.forEach((item, index) => {
+                const menuCard = document.createElement('div');
+                menuCard.className = 'menu-card';
+                menuCard.dataset.category = item.category;
+                menuCard.style.animationDelay = `${index * 0.05}s`;
+                
+                // Add description based on item category
+                let description = '';
+                switch(item.category) {
+                    case 'burger':
+                        description = 'Juicy and delicious, served with fresh ingredients';
+                        break;
+                    case 'pizza':
+                        description = 'Freshly baked with premium toppings and cheese';
+                        break;
+                    case 'asian':
+                        description = 'Authentic flavors from across Asia';
+                        break;
+                    case 'dessert':
+                        description = 'Sweet treats to complete your meal';
+                        break;
+                    default:
+                        description = 'Delicious dish made with fresh ingredients';
+                }
+                
+                menuCard.innerHTML = `
+                    <div class="menu-img">
+                        <img src="${item.imgSrc}" alt="${item.name}" loading="lazy">
+                    </div>
+                    <div class="menu-content">
+                        <h3>${item.name}</h3>
+                        <p class="menu-description">${description}</p>
+                        <div class="menu-footer">
+                            <div class="price">$${item.price.toFixed(2)}</div>
+                            <button class="add-to-cart" data-id="${item.id}" data-name="${item.name}" data-price="${item.price}">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                menuContainer.appendChild(menuCard);
+            });
+            
+            // Add event listeners to "Add to cart" buttons
+            document.querySelectorAll('.add-to-cart').forEach((button, index) => {
+                button.addEventListener('click', function() {
+                    if (!isLoggedIn) {
+                        showToast('Please login to add items to cart');
+                        openAuthModal();
+                        return;
+                    }
+                    
+                    const id = this.getAttribute('data-id');
+                    const name = this.getAttribute('data-name');
+                    const price = parseFloat(this.getAttribute('data-price'));
+                    
+                    // Add animation to button
+                    this.style.animation = 'none';
+                    setTimeout(() => {
+                        this.style.animation = '';
+                    }, 10);
+                    
+                    addToOrder(id, name, price);
+                });
+            });
+            
+            // Add filter functionality
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const filter = this.dataset.filter;
+                    
+                    // Filter menu items
+                    const allCards = document.querySelectorAll('.menu-card');
+                    allCards.forEach(card => {
+                        if (filter === 'all' || card.dataset.category === filter) {
+                            card.style.display = 'block';
+                            card.style.animation = 'fadeInUp 0.6s ease';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+        
+        // Function to add item to order
+        function addToOrder(id, name, price) {
+            // Check if item already exists in order
+            const existingItem = currentOrder.find(item => item.id === id);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                currentOrder.push({
+                    id: id,
+                    name: name,
+                    price: price,
+                    quantity: 1
+                });
+            }
+            
+            updateOrderDisplay();
+            showToast(`${name} added to cart!`);
+        }
+        
+        // Function to update order display
+        function updateOrderDisplay() {
+            orderItemsContainer.innerHTML = '';
+            orderTotal = 0;
+            
+            if (currentOrder.length === 0) {
+                orderItemsContainer.innerHTML = '<p class="empty-order">No items ordered yet. Place an order to see items here.</p>';
+            } else {
+                currentOrder.forEach((item, index) => {
+                    const itemTotal = item.price * item.quantity;
+                    orderTotal += itemTotal;
+                    
+                    const orderItem = document.createElement('div');
+                    orderItem.className = 'order-item';
+                    orderItem.style.animationDelay = `${index * 0.1}s`;
+                    orderItem.innerHTML = `
+                        <div class="order-item-info">
+                            <h4>${item.name}</h4>
+                            <p>Quantity: ${item.quantity} × $${item.price.toFixed(2)}</p>
+                        </div>
+                        <div class="order-item-price">$${itemTotal.toFixed(2)}</div>
+                    `;
+                    orderItemsContainer.appendChild(orderItem);
+                });
+            }
+            
+            totalAmountElement.textContent = `$${orderTotal.toFixed(2)}`;
+        }
+        
+        // Function to show toast notification
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+        
+        // 2. TakeOrder() function - Returns a promise that resolves after 2500ms with 3 random items
+        function TakeOrder() {
+            console.log("Taking order...");
+            
+            return new Promise((resolve, reject) => {
+                if (!isLoggedIn) {
+                    showToast('Please login to place an order');
+                    openAuthModal();
+                    reject(new Error('User not logged in'));
+                    return;
+                }
+                
+                // Show loading state
+                takeOrderBtn.innerHTML = '<span class="spinner"></span> Taking Order...';
+                takeOrderBtn.disabled = true;
+                
+                setTimeout(() => {
+                    try {
+                        // Select 3 random items from the menu
+                        const randomItems = [];
+                        for (let i = 0; i < 3; i++) {
+                            const randomIndex = Math.floor(Math.random() * menuItems.length);
+                            randomItems.push(menuItems[randomIndex]);
+                        }
+                        
+                        // Create order object
+                        const order = {
+                            items: randomItems,
+                            order_time: new Date().toLocaleTimeString()
+                        };
+                        
+                        console.log("Order taken:", order);
+                        
+                        // Update current order for display
+                        currentOrder = randomItems.map(item => ({
+                            id: item.id,
+                            name: item.name,
+                            price: item.price,
+                            quantity: 1
+                        }));
+                        
+                        updateOrderDisplay();
+                        
+                        // Mark step 2 as active
+                        step2.classList.add('active');
+                        statusTracker.classList.add('active');
+                        
+                        resolve(order);
+                    } catch (error) {
+                        reject(error);
+                    }
+                }, 2500);
+            });
+        }
+        
+        // 3. orderPrep() function - Returns a promise that resolves after 1500ms
+        function orderPrep() {
+            console.log("Preparing order...");
+            
+            return new Promise((resolve, reject) => {
+                // Show loading state
+                startPrepBtn.innerHTML = '<span class="spinner"></span> Preparing...';
+                startPrepBtn.disabled = true;
+                
+                setTimeout(() => {
+                    try {
+                        // Mark step 2 as completed and step 3 as active
+                        step2.classList.remove('active');
+                        step2.classList.add('completed');
+                        step3.classList.add('active');
+                        
+                        const result = { order_status: true, paid: false };
+                        console.log("Order preparation complete:", result);
+                        
+                        showToast('Order is being prepared!');
+                        resolve(result);
+                    } catch (error) {
+                        reject(error);
+                    }
+                }, 1500);
+            });
+        }
+        
+        // 4. payOrder() function - Returns a promise that resolves after 1000ms
+        function payOrder() {
+            console.log("Processing payment...");
+            
+            return new Promise((resolve, reject) => {
+                // Show loading state
+                payOrderBtn.innerHTML = '<span class="spinner"></span> Processing...';
+                payOrderBtn.disabled = true;
+                
+                setTimeout(() => {
+                    try {
+                        // Mark step 3 as completed and step 4 as active
+                        step3.classList.remove('active');
+                        step3.classList.add('completed');
+                        step4.classList.add('active');
+                        
+                        const result = { order_status: true, paid: true };
+                        console.log("Payment processed:", result);
+                        
+                        showToast('Payment successful!');
+                        resolve(result);
+                    } catch (error) {
+                        reject(error);
+                    }
+                }, 1000);
+            });
+        }
+        
+        // 5. thankyouFnc() function - Shows alert when payment is successful
+        function thankyouFnc() {
+            console.log("Order completed!");
+            
+            // Mark step 4 as completed and step 5 as active
+            step4.classList.remove('active');
+            step4.classList.add('completed');
+            step5.classList.add('active');
+            
+            // Show thank you alert
+            setTimeout(() => {
+                alert("Thank you for eating with us today!");
+                
+                // Mark step 5 as completed
+                step5.classList.remove('active');
+                step5.classList.add('completed');
+                
+                // Reset order after completion
+                setTimeout(() => {
+                    resetOrder();
+                    showToast('Order completed successfully!');
+                }, 1000);
+            }, 500);
+        }
+        
+        // Function to reset the order process
+        function resetOrder() {
+            currentOrder = [];
+            updateOrderDisplay();
+            
+            // Reset all steps
+            step2.classList.remove('active', 'completed');
+            step3.classList.remove('active', 'completed');
+            step4.classList.remove('active', 'completed');
+            step5.classList.remove('active', 'completed');
+            statusTracker.classList.remove('active');
+            
+            // Enable/disable buttons
+            takeOrderBtn.disabled = false;
+            startPrepBtn.disabled = true;
+            payOrderBtn.disabled = true;
+            completeOrderBtn.disabled = true;
+            
+            // Reset button text
+            takeOrderBtn.innerHTML = '<i class="fas fa-clipboard-list"></i> Take Order';
+            startPrepBtn.innerHTML = '<i class="fas fa-user-chef"></i> Start Preparation';
+            payOrderBtn.innerHTML = '<i class="fas fa-money-bill-wave"></i> Pay Order';
+            completeOrderBtn.innerHTML = '<i class="fas fa-concierge-bell"></i> Complete Order';
+        }
+        
+        // Function to open auth modal
+        function openAuthModal() {
+            authModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Function to close auth modal
+        function closeAuthModal() {
+            authModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Function to switch auth tabs
+        function switchAuthTab(tabName) {
+            // Update tabs
+            authTabs.forEach(tab => {
+                tab.classList.toggle('active', tab.dataset.tab === tabName);
+            });
+            
+            // Update forms
+            authForms.forEach(form => {
+                form.classList.toggle('active', form.id === `${tabName}Form`);
+            });
+        }
+        
+        // Function to handle login
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simple validation
+            if (!email || !password) {
+                showToast('Please fill in all fields');
+                return;
+            }
+            
+            // Simulate login process
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<span class="spinner"></span> Logging in...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                isLoggedIn = true;
+                userBtn.innerHTML = `<i class="fas fa-user"></i> <span>My Account</span>`;
+                showToast('Login successful! Welcome back.');
+                closeAuthModal();
+                
+                // Reset form
+                loginForm.reset();
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }, 1500);
+        }
+        
+        // Function to handle signup
+        function handleSignup(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+            
+            // Simple validation
+            if (!name || !email || !password || !confirmPassword) {
+                showToast('Please fill in all fields');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showToast('Passwords do not match');
+                return;
+            }
+            
+            // Simulate signup process
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<span class="spinner"></span> Creating Account...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                isLoggedIn = true;
+                userBtn.innerHTML = `<i class="fas fa-user"></i> <span>${name.split(' ')[0]}</span>`;
+                showToast('Account created successfully! Welcome to FoodHub.');
+                closeAuthModal();
+                
+                // Reset form
+                signupForm.reset();
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                // Switch to login tab for next time
+                switchAuthTab('login');
+            }, 1500);
+        }
+        
+        // Function to toggle dark mode
+        function toggleDarkMode() {
+            isDarkMode = !isDarkMode;
+            document.body.classList.toggle('dark-mode', isDarkMode);
+            
+            const icon = themeToggle.querySelector('i');
+            if (isDarkMode) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                showToast('Dark mode enabled');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                showToast('Light mode enabled');
+            }
+            
+            // Save preference to localStorage
+            localStorage.setItem('darkMode', isDarkMode);
+        }
+        
+        // Function to handle the complete order flow using async/await
+        async function handleOrderFlow() {
+            try {
+                // Step 1: Take order
+                const order = await TakeOrder();
+                
+                // Enable start preparation button
+                takeOrderBtn.innerHTML = '<i class="fas fa-check"></i> Order Taken';
+                startPrepBtn.disabled = false;
+                
+            } catch (error) {
+                console.error("Error in order flow:", error);
+                showToast("An error occurred. Please try again.");
+                
+                // Reset buttons
+                takeOrderBtn.disabled = false;
+                takeOrderBtn.innerHTML = '<i class="fas fa-clipboard-list"></i> Take Order';
+            }
+        }
+        
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load menu on page load
+            getMenu();
+            
+            // Check for saved dark mode preference
+            const savedDarkMode = localStorage.getItem('darkMode') === 'true';
+            if (savedDarkMode) {
+                isDarkMode = true;
+                document.body.classList.add('dark-mode');
+                themeToggle.querySelector('i').classList.remove('fa-moon');
+                themeToggle.querySelector('i').classList.add('fa-sun');
+            }
+            
+            // Mobile navigation toggle
+            navToggle.addEventListener('click', function() {
+                mainNav.classList.toggle('active');
+                this.innerHTML = mainNav.classList.contains('active') 
+                    ? '<i class="fas fa-times"></i>' 
+                    : '<i class="fas fa-bars"></i>';
+            });
+            
+            // Close mobile nav when clicking a link
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mainNav.classList.remove('active');
+                    navToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+            
+            // Theme toggle
+            themeToggle.addEventListener('click', toggleDarkMode);
+            
+            // User menu toggle
+            userBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (!isLoggedIn) {
+                    openAuthModal();
+                } else {
+                    dropdownMenu.classList.toggle('show');
+                }
+            });
+            
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function() {
+                dropdownMenu.classList.remove('show');
+            });
+            
+            // Stop propagation when clicking inside dropdown
+            dropdownMenu.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+            
+            // Auth modal
+            authClose.addEventListener('click', closeAuthModal);
+            
+            // Close modal when clicking outside
+            authModal.addEventListener('click', function(e) {
+                if (e.target === authModal) {
+                    closeAuthModal();
+                }
+            });
+            
+            // Auth tabs
+            authTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    switchAuthTab(this.dataset.tab);
+                });
+            });
+            
+            // Switch between login and signup
+            switchToSignup.addEventListener('click', function(e) {
+                e.preventDefault();
+                switchAuthTab('signup');
+            });
+            
+            switchToLogin.addEventListener('click', function(e) {
+                e.preventDefault();
+                switchAuthTab('login');
+            });
+            
+            // Form submissions
+            loginForm.addEventListener('submit', handleLogin);
+            signupForm.addEventListener('submit', handleSignup);
+            
+            // Take order button
+            takeOrderBtn.addEventListener('click', handleOrderFlow);
+            
+            // Start preparation button
+            startPrepBtn.addEventListener('click', async function() {
+                try {
+                    const result = await orderPrep();
+                    
+                    this.innerHTML = '<i class="fas fa-check"></i> Preparation Complete';
+                    payOrderBtn.disabled = false;
+                } catch (error) {
+                    console.error("Error in order preparation:", error);
+                    showToast("Preparation failed. Please try again.");
+                    this.innerHTML = '<i class="fas fa-user-chef"></i> Start Preparation';
+                    this.disabled = false;
+                }
+            });
+            
+            // Pay order button
+            payOrderBtn.addEventListener('click', async function() {
+                try {
+                    const result = await payOrder();
+                    
+                    this.innerHTML = '<i class="fas fa-check"></i> Payment Processed';
+                    completeOrderBtn.disabled = false;
+                    
+                    // Auto-complete after payment
+                    setTimeout(() => {
+                        thankyouFnc();
+                    }, 1000);
+                } catch (error) {
+                    console.error("Error in payment:", error);
+                    showToast("Payment failed. Please try again.");
+                    this.innerHTML = '<i class="fas fa-money-bill-wave"></i> Pay Order';
+                    this.disabled = false;
+                }
+            });
+            
+            // Complete order button
+            completeOrderBtn.addEventListener('click', function() {
+                thankyouFnc();
+            });
+            
+            // Order now button
+            orderNowBtn.addEventListener('click', function() {
+                document.getElementById('menu').scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+            
+            // Quick links
+            document.querySelectorAll('.quick-link-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const id = this.id;
+                    
+                    switch(id) {
+                        case 'homeLink':
+                            document.getElementById('home').scrollIntoView({ behavior: 'smooth' });
+                            break;
+                        case 'ordersLinkCard':
+                            document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+                            break;
+                        case 'walletLinkCard':
+                            showToast('Wallet feature coming soon!');
+                            break;
+                        case 'profileLinkCard':
+                            if (!isLoggedIn) {
+                                openAuthModal();
+                            } else {
+                                showToast('Profile page coming soon!');
+                            }
+                            break;
+                        case 'blogLink':
+                            showToast('Our blog is under construction!');
+                            break;
+                        case 'storyLink':
+                            document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+                            break;
+                    }
+                });
+            });
+            
+            // Smooth scroll for all anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    
+                    if (href === '#') return;
+                    
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            // Add animation on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe elements to animate
+            document.querySelectorAll('.menu-card, .quick-link-card, .order-item').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
